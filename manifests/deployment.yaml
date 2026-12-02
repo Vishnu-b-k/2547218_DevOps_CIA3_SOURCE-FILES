@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "3"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"nexus-web","namespace":"nexus-ops"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"nexus-web"}},"template":{"metadata":{"labels":{"app":"nexus-web"}},"spec":{"containers":[{"env":[{"name":"APP_NAME","valueFrom":{"configMapKeyRef":{"key":"APP_NAME","name":"nexus-config"}}},{"name":"APP_ENV","valueFrom":{"configMapKeyRef":{"key":"APP_ENV","name":"nexus-config"}}},{"name":"APP_VERSION","valueFrom":{"configMapKeyRef":{"key":"APP_VERSION","name":"nexus-config"}}},{"name":"SUPPORT_EMAIL","valueFrom":{"configMapKeyRef":{"key":"SUPPORT_EMAIL","name":"nexus-config"}}},{"name":"DASHBOARD_API_KEY","valueFrom":{"secretKeyRef":{"key":"DASHBOARD_API_KEY","name":"nexus-secret"}}},{"name":"NGINX_ENVSUBST_TEMPLATE_DIR","value":"/etc/nginx/templates"},{"name":"NGINX_ENVSUBST_OUTPUT_DIR","value":"/usr/share/nginx/html"}],"image":"nginx:alpine","name":"nexus-container","ports":[{"containerPort":80}],"volumeMounts":[{"mountPath":"/etc/nginx/templates","name":"dashboard-template","readOnly":true}]}],"volumes":[{"configMap":{"items":[{"key":"index.html.template","path":"index.html.template"}],"name":"nexus-config"},"name":"dashboard-template"}]}}}}
+  creationTimestamp: "2026-12-02T04:31:36Z"
+  generation: 3
+  name: nexus-web
+  namespace: nexus-ops
+  resourceVersion: "7933"
+  uid: f5d00aa8-9d72-4a83-999c-33e42cd1ef1e
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: nexus-web
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: nexus-web
+    spec:
+      containers:
+      - env:
+        - name: APP_NAME
+          valueFrom:
+            configMapKeyRef:
+              key: APP_NAME
+              name: nexus-config
+        - name: APP_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: APP_ENV
+              name: nexus-config
+        - name: APP_VERSION
+          valueFrom:
+            configMapKeyRef:
+              key: APP_VERSION
+              name: nexus-config
+        - name: SUPPORT_EMAIL
+          valueFrom:
+            configMapKeyRef:
+              key: SUPPORT_EMAIL
+              name: nexus-config
+        - name: DASHBOARD_API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: DASHBOARD_API_KEY
+              name: nexus-secret
+        - name: NGINX_ENVSUBST_TEMPLATE_DIR
+          value: /etc/nginx/templates
+        - name: NGINX_ENVSUBST_OUTPUT_DIR
+          value: /usr/share/nginx/html
+        image: nginx:alpine
+        imagePullPolicy: IfNotPresent
+        name: nexus-container
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /etc/nginx/templates
+          name: dashboard-template
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: index.html.template
+            path: index.html.template
+          name: nexus-config
+        name: dashboard-template
+status:
+  availableReplicas: 2
+  conditions:
+  - lastTransitionTime: "2026-12-02T04:31:42Z"
+    lastUpdateTime: "2026-12-02T04:31:42Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-02T04:31:36Z"
+    lastUpdateTime: "2026-12-02T04:48:32Z"
+    message: ReplicaSet "nexus-web-8b4c7d95f" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 3
+  readyReplicas: 2
+  replicas: 2
+  terminatingReplicas: 0
+  updatedReplicas: 2

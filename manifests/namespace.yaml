@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  creationTimestamp: "2026-12-02T04:24:38Z"
+  labels:
+    kubernetes.io/metadata.name: nexus-ops
+  name: nexus-ops
+  resourceVersion: "4638"
+  uid: 56b76ba6-1f24-449e-9a58-db10c6676f43
+spec:
+  finalizers:
+  - kubernetes
+status:
+  phase: Active
